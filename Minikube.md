@@ -8,7 +8,7 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 * [kubectl](https://kubernetes.io/docs/tasks/tools/)
 * [helm](https://helm.sh/docs/intro/install/)
 
-## Optional tooling
+## Optional 
 * [python3](https://www.python.org/downloads/) Technically you could use the `vets-app` image to run the project, but it is annoying after 5 mins to have to manage containers just for playing around.
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
@@ -106,9 +106,7 @@ kubectl create ns argocd
 # Install argocd, the main CD tool I'm playing with right now 
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 
-# Get the initial-admin-password for argocd
-
-# Get the inital admin password for your cluster 
+# Get the inital admin password for argocd 
 kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d
 
 # Check everything is up
@@ -120,7 +118,10 @@ helm install cluster-services deploy-descriptors/cluster/chart --namespace argoc
 
 You can now hit [argocd](https://argocd.vets.internal) and monitor the rest of the cluster services deploy from there
 
-## Deploying the vets applications
+## Vault setup
+Goto [Vault](https://vault.vets.internal) and follow its init steps to unseal it and save the creds somewhere safe. 
+
+# Deploying the vets applications
 ```shell
 # Apply the raw manifest which defines the argocd apps
 kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
@@ -132,12 +133,9 @@ kubectl get pods -n dev-vets
 kubectl exec -it \
   $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v database | awk '{print $1}')\
    -n dev-vets -- python3 manage.py createsuperuser
-   
-
 ```
 This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
 same directory to deploy.
 
 In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
 `master` branch as its source for deployment charts.
-
