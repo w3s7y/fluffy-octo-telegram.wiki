@@ -5,10 +5,11 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 # Pre-requisites 
 * A container runtime (I use [Docker](https://docs.docker.com/desktop/) for this) but `minikube` supports others.
 * [minikube](https://minikube.sigs.k8s.io/docs/start/)
+* [kubectl](https://kubernetes.io/docs/tasks/tools/)
+* [helm](https://helm.sh/docs/intro/install/)
 
 ## Optional tooling
-* [python3](https://www.python.org/downloads/) Technically you could use the `vets-app` image to run the project, but it is annoying after 5 mins to have to manage containers just for playing around. 
-* [kubectl](https://kubernetes.io/docs/tasks/tools/) This is the main application to "talk" to k8s clusters, but is bundled with minikube as documented [Here](https://minikube.sigs.k8s.io/docs/handbook/kubectl/)
+* [python3](https://www.python.org/downloads/) Technically you could use the `vets-app` image to run the project, but it is annoying after 5 mins to have to manage containers just for playing around.
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
 
