@@ -44,27 +44,6 @@ kubectl get pods --all-namespaces
 ```
 Much nicer :)
 
-# Addons
-kubernetes addons:
-
-## ingress-nginx
-It is far beyond the scope of this wiki to tell you about the magical world of k8s ingress...  The various flavours,
-all the different spells and potions available.
-
-At the most basic level, it provides a common way (in k8s) to define what `Host:` headers the cluster will listen for and 
-where to route those requests to.  As it is just `nginx` in a fancy new suit you can expect
-all the features that come with the base http server (and a lot more).  
-
-[Ingress Docs](https://kubernetes.io/docs/concepts/services-networking/ingress/)
-For the interested.
-
-## metrics-server
-Collects and emits data about the cluster runtime, how many pods running, `kubeapi` calls, memory, cpu, disk metrics etc.
-
-Alone this does almost nothing but deploy prometheus to ingest this data and then 
-grafana to query the prometheus database...
-It turns into a fully fledged monitoring and alerting solution for the cluster!
-
 # Cluster Services
 Currently, all the secret setup is manual, but will be automated over time:
 
