@@ -16,7 +16,7 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 # Minikube initial start (creation of the vets cluster)
 ```shell
 minikube start --nodes 1 --addons ingress \
-  --cpu max --memory 12192 --addons metrics-server \
+  --cpus max --memory 12192 --addons metrics-server \
   --extra-config=kubelet.max-pods=1000 -p vets
 ```
 This will churn away for a few minutes after which you will have a running single node kubernetes cluster running on
