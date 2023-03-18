@@ -1,7 +1,6 @@
 This page aims to provide detailed information about how the cluster is configured 
 beyond the simple `minikube start` and should provide a runbook to get this up and running locally.
 
-
 # Pre-requisites 
 * A container runtime (I use [Docker](https://docs.docker.com/desktop/) for this) but `minikube` supports others.
 * [minikube](https://minikube.sigs.k8s.io/docs/start/)
@@ -12,8 +11,7 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 * [python3](https://www.python.org/downloads/) Technically you could use the `vets-app` image to run the project, but it is annoying after 5 mins to have to manage containers just for playing around.
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
-
-# Minikube initial start (creation of the vets cluster)
+# Minikube initial start
 ```shell
 minikube start --nodes 1 --addons ingress \
   --cpus max --memory 12192 --addons metrics-server \
@@ -100,21 +98,8 @@ You can now hit [argocd](https://argocd.vets.internal) and monitor the rest of t
 ## Vault setup
 Goto [Vault](https://vault.vets.internal) and follow its init steps to unseal it and save the creds somewhere safe. 
 
-# Deploying the vets applications
-```shell
-# Apply the raw manifest which defines the argocd apps
-kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
+After you do this its state in argo will go `Healthy`. 
 
-# Check it comes up (race cond on db, need to fix, delete pod if necessary)
-kubectl get pods -n dev-vets
-
-# Create a superuser on the dev or production accounts
-kubectl exec -it \
-  $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v database | awk '{print $1}')\
-   -n dev-vets -- python3 manage.py createsuperuser
-```
-This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
-same directory to deploy.
-
-In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
-`master` branch as its source for deployment charts.
+# Deploying the vets-app
+Now you can move over to the [Testing](Testing) page for how to deploy the ci pipelines and the vets apps to the
+namespaces.

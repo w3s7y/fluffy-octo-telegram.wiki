@@ -1,3 +1,22 @@
+# Deploying vets into k8s
+```shell
+# Apply the raw manifest which defines the argocd apps
+kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
+
+# Check it comes up (race cond on db, need to fix, delete pod if necessary)
+kubectl get pods -n dev-vets
+```
+This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
+same directory to deploy.
+
+In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
+`master` branch as its source for deployment charts.
+
+## Deploying CI pipelines
+```shell
+helm install vets-ci -n argo-workflows build-descriptors/vets/chart
+```
+
 # Local running and testing
 Pretty simplistic, there is a 
 [testing](https://github.com/w3s7y/fluffy-octo-telegram/tree/develop/application/vets/testing) 
@@ -40,8 +59,20 @@ python application/manage.py runserver
 python application/manage.py dbshell
 ```
 
-# Deploying the CI pipeline
-
+# Deploying vets into k8s
 ```shell
-kubectl apply -f build-descriptors/vets
+# Apply the raw manifest which defines the argocd apps
+kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
+
+# Check it comes up (race cond on db, need to fix, delete pod if necessary)
+kubectl get pods -n dev-vets
 ```
+This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
+same directory to deploy.
+
+In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
+`master` branch as its source for deployment charts.
+
+## Branch environments
+
+# Testing vets in the cluster
