@@ -1,4 +1,4 @@
-# Structure of tests
+# Local running and testing
 Pretty simplistic, there is a 
 [testing](https://github.com/w3s7y/fluffy-octo-telegram/tree/develop/application/vets/testing) 
 folder within the `vets` django application which houses the tests.
@@ -13,7 +13,7 @@ export DJANGO_DATABASE="local"
 export DJANGO_DEBUG="True" 
 ```
 
-# Running the tests
+## Running the tests
 Just a call to:
 ```shell
 # Grab the deps
@@ -28,14 +28,20 @@ python application/manage.py migrate
 python application/manage.py test --timing -v 2 --keepdb
 ```
 
-# Running local server
+## Running local server
 Make a superuser in the db and fire up the dev server:
 ```shell
 python application/manage.py createsuperuser
 python application/manage.py runserver
 ```
 
-# Database interactions / manual validation
+## Database interactions / manual validation
 ```shell
 python application/manage.py dbshell
+```
+
+# Deploying the CI pipeline
+
+```shell
+kubectl apply -f build-descriptors/vets
 ```

@@ -16,7 +16,6 @@ App feature ideas, infra ideas / issues all over [here](https://github.com/users
 * [argocd](https://argo-cd.readthedocs.io/en/stable/)
 
 ## Local minikube cluster links
-These are the mainstay 
 * [Vets dev environment](https://dev.vets.internal/vets/auth/login/?next=/vets/admin)
 * [Vets production environment](https://production.vets.internal/vets/auth/login/?next=/vets/admin)
 * [argocd](https://argocd.vets.internal/)

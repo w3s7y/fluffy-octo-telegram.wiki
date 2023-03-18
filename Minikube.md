@@ -11,6 +11,7 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 * [kubectl](https://kubernetes.io/docs/tasks/tools/) This is the main application to "talk" to k8s clusters, but is bundled with minikube as documented [Here](https://minikube.sigs.k8s.io/docs/handbook/kubectl/)
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
+
 # Minikube initial start (creation of the vets cluster)
 ```shell
 minikube start --nodes 1 --addons ingress \
@@ -66,52 +67,6 @@ It turns into a fully fledged monitoring and alerting solution for the cluster!
 # Cluster Services
 Currently, all the secret setup is manual, but will be automated over time:
 
-## Argocd namespace and github secret
-As part of it's job, argocd needs to get to github so it can pull the projects helm charts so for now I am just
-injecting the secret manually, should integrate vault here (future job).
-
-**note:** the repo is now public, maybe flip this to the public url?
-```shell
-kubectl create namespace argocd
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: Secret
-metadata:
-  annotations:
-    managed-by: argocd.argoproj.io
-  labels:
-    argocd.argoproj.io/secret-type: repository
-  name: fluffy-octo-telegram
-  namespace: argocd
-stringData:
-  insecureIgnoreHostKey: "true"
-  sshPrivateKey: |
-    -----BEGIN OPENSSH PRIVATE KEY-----
-       
-    -----END OPENSSH PRIVATE KEY-----
-  type: git
-  url: git@github.com:w3s7y/fluffy-octo-telegram
-EOF
-```
-
-## Elastic trial enterprise licence
-Might put elastic under review, have used it many times before and would not learn as much new! 
-
-```shell
-kubectl create ns logging
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: Secret
-metadata:
-  name: eck-trial-license
-  namespace: logging
-  labels:
-    license.k8s.elastic.co/type: enterprise_trial
-  annotations:
-    elastic.co/eula: accepted
-EOF
-```
-
 ## Creation of app secrets
 Manually for now
 ```shell
@@ -149,7 +104,6 @@ kubectl get pods -n argocd
  
 # Install the rest of the cluster services (as argocd Applications)
 helm install cluster-services deploy-descriptors/cluster/chart --namespace argocd
-
 ```
 
 ## Deploying the vets applications
