@@ -94,11 +94,22 @@ To use the Ingress rules we create, create some local hostfile entries.
 # pgadmin
 127.0.0.1   pgadmin.dev.vets.internal pgadmin.production.vets.internal
 ```
+## Start the tunnel 
+You can now use `minikube tunnel -p vets` (if not already) to open the ports
+as needed and get to the ingress controller. 
 
 ## Deploying the cluster services 
 ```shell
+# Create namespace for argocd resources 
+kubectl create ns argocd
+
 # Install argocd, the main CD tool I'm playing with right now 
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+# Get the initial-admin-password for argocd
+
+# Get the inital admin password for your cluster 
+kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d
 
 # Check everything is up
 kubectl get pods -n argocd
@@ -106,6 +117,8 @@ kubectl get pods -n argocd
 # Install the rest of the cluster services (as argocd Applications)
 helm install cluster-services deploy-descriptors/cluster/chart --namespace argocd
 ```
+
+You can now hit [argocd](https://argocd.vets.internal) and monitor the rest of the cluster services deploy from there
 
 ## Deploying the vets applications
 ```shell
@@ -119,6 +132,7 @@ kubectl get pods -n dev-vets
 kubectl exec -it \
   $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v database | awk '{print $1}')\
    -n dev-vets -- python3 manage.py createsuperuser
+   
 
 ```
 This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
