@@ -1,8 +1,6 @@
-This page aims to provide detailed information about how the cluster is configured beyond the simple `minikube start` and
-related commands which can be found in the `README.md` of the main repository.
+This page aims to provide detailed information about how the cluster is configured 
+beyond the simple `minikube start` and should provide a runbook to get this up and running locally.
 
-If you have come here after reading the `README.md`, just check you are not repeating steps as everything in there
-is repeated here to an extent (just with a lot more detail).
 
 # Pre-requisites 
 * A container runtime (I use [Docker](https://docs.docker.com/desktop/) for this) but `minikube` supports others.
@@ -14,7 +12,6 @@ is repeated here to an extent (just with a lot more detail).
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
 # Minikube initial start (creation of the vets cluster)
-Same as the `README.md`, with my personal config:
 ```shell
 minikube start --nodes 1 --addons ingress \
   --cpu max --memory 12192 --addons metrics-server \
@@ -23,11 +20,14 @@ minikube start --nodes 1 --addons ingress \
 This will churn away for a few minutes after which you will have a running single node kubernetes cluster running on
 your local machine, nice one!
 
-## General operation (starting and stopping the cluster after first init)
+## General operation
+After that you can start/stop/open traffic to the cluster with these commands
 ```shell
 minikube start -p vets
-minikube status -p vets 
 minikube stop -p vets
+
+minikube status -p vets 
+minikube tunnel -p vets
 ```
 
 ## Querying and Editing the cluster resources
@@ -40,10 +40,11 @@ And the other just using `kubectl` (if you installed it as part of the optional 
 ```shell
 kubectl get pods --all-namespaces
 ```
-Much nicer isn't it :)
+Much nicer :)
 
 # Addons
-kubernetes addons
+kubernetes addons:
+
 ## ingress-nginx
 It is far beyond the scope of this wiki to tell you about the magical world of k8s ingress...  The various flavours,
 all the different spells and potions available.
@@ -63,11 +64,13 @@ grafana to query the prometheus database...
 It turns into a fully fledged monitoring and alerting solution for the cluster!
 
 # Cluster Services
-Currently, all the secret setup is manual, but will be vaulted soon:
+Currently, all the secret setup is manual, but will be automated over time:
 
 ## Argocd namespace and github secret
 As part of it's job, argocd needs to get to github so it can pull the projects helm charts so for now I am just
 injecting the secret manually, should integrate vault here (future job).
+
+**note:** the repo is now public, maybe flip this to the public url?
 ```shell
 kubectl create namespace argocd
 cat <<EOF | kubectl apply -f -
@@ -92,6 +95,8 @@ EOF
 ```
 
 ## Elastic trial enterprise licence
+Might put elastic under review, have used it many times before and would not learn as much new! 
+
 ```shell
 kubectl create ns logging
 cat <<EOF | kubectl apply -f -
@@ -116,4 +121,54 @@ kubectl create secret generic vets-app -n dev-vets \
   --from-literal=POSTGRES_PASSWORD='<<<<< A COMPLEX PASSWORD >>>>>'
 ```
 Repeat for namespace `production-vets` as well.
+
+## tunnel and host file entries
+To use the Ingress rules we create, create some local hostfile entries.
+```shell
+# Host entries for fluffy-octo-telegram testing
+127.0.0.1	dev.vets.internal production.vets.internal
+# ci/cd entries
+127.0.0.1	argocd.vets.internal workflows.vets.internal 
+# Logging
+127.0.0.1	kibana.vets.internal 
+# Monitoring
+127.0.0.1 	grafana.vets.internal alertmanager.vets.internal prometheus.vets.internal 
+# user admin / secrets
+127.0.0.1	reset.vets.internal admin.vets.internal vault.vets.internal
+# pgadmin
+127.0.0.1   pgadmin.dev.vets.internal pgadmin.production.vets.internal
+```
+
+## Deploying the cluster services 
+```shell
+# Install argocd, the main CD tool I'm playing with right now 
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+# Check everything is up
+kubectl get pods -n argocd
+ 
+# Install the rest of the cluster services (as argocd Applications)
+helm install cluster-services deploy-descriptors/cluster/chart --namespace argocd
+
+```
+
+## Deploying the vets applications
+```shell
+# Apply the raw manifest which defines the argocd apps
+kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
+
+# Check it comes up (race cond on db, need to fix, delete pod if necessary)
+kubectl get pods -n dev-vets
+
+# Create a superuser on the dev or production accounts
+kubectl exec -it \
+  $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v database | awk '{print $1}')\
+   -n dev-vets -- python3 manage.py createsuperuser
+
+```
+This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
+same directory to deploy.
+
+In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
+`master` branch as its source for deployment charts.
 
