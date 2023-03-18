@@ -3,11 +3,11 @@ Welcome to the wiki site of `fluffy-octo-telegram`.  A play about with django on
 This is currently the area my rough notes / dumps of commands used etc. which will document what needs automating
 as time goes on. 
 
-If you want the runbook for minikube and all the vets stuff for it: [Minikube](Minikube.md)
+If you want the runbook for minikube and all the vets stuff for it [Minikube](Minikube)
 
-Local testing runbook is [Here](Testing.md).
+Local testing runbook is [Here](Testing).
 
-[Notes](Notes.md) I make as the project evolves.
+[Notes](Notes) I make as the project evolves.
 
 ## The kanban board
 App feature ideas, infra ideas / issues all over [here](https://github.com/users/w3s7y/projects/2/views/1)  
