@@ -16,14 +16,20 @@ In the current configuration, the `dev` environment uses the `develop` branch an
 Here is the runbook for getting the CI pipeline into the cluster
 
 ```shell
+# Deploy the templates, these are used by workflows.yaml
 kubectl apply -n argo-workflows -f build-descriptors/vets/workflow-templates.yaml
+
+# Deploy the actual 'vets-ci' workflow to argo
 kubectl apply -n argo-workflows -f build-descriptors/vets/workflows.yaml
+
+# Deploy the CI events associated with the 'vets-app'
+# Note the application events are not deployed here, they are in the main app chart.
 kubectl apply -n argo-workflows -f build-descriptors/vets/events.yaml
 ```
 
 If you go into [argo workflows](https://workflows.vets.internal/workflows) you should be able to see the pipeline running.
 
-![Workflow.png](https://i.ibb.co/p3HWrs5/argo-workflow.png)
+![Workflow.png](images/ci_workflow.png)
 
 ### Structure of the CI pipeline. 
 As you can probably see from the picture, there are a few steps which are defined:

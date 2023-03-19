@@ -27,14 +27,14 @@ App feature ideas, infra ideas / issues all over [here](https://github.com/users
 # Links
 ## Local cluster links
 Only work if you have played the [Minikube](Minikube) and [Testing](Testing) runbooks and all was well. 
-* [Vets dev environment](https://dev.vets.internal/vets/auth/login/?next=/vets/admin)
-* [Vets production environment](https://production.vets.internal/vets/auth/login/?next=/vets/admin)
+* [vets dev environment](https://dev.vets.internal/vets/auth/login/?next=/vets/admin)
+* [vets production environment](https://production.vets.internal/vets/auth/login/?next=/vets/admin)
 * [argocd](https://argocd.vets.internal/)
 * [argo-workflows](https://workflows.vets.internal/)
 * [vault](https://vault.vets.internal/)
 * [grafana](https://grafana.vets.internal/login)
 * [ldap server console](https://admin.vets.internal)
-* [ldap server password change tool](https://reset.vets.internal)
+* [ldap server password reset tool](https://reset.vets.internal)
 
 ## Links to documentation
 * [Django core documentation](https://docs.djangoproject.com/)
