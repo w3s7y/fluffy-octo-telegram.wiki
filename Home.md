@@ -7,9 +7,20 @@ There is a runbook for getting [Minikube](Minikube) up and running.
 
 The app deployment / pipeline deployment / testing runbook is [Here](Testing).
 
-[Notes](Notes) I make as the project evolves.
+The [operations handbook](Ops) also has some info for those interested in the run aspects of the cluster:
+* Observability (including logging)
+* Alerting
+* Cluster flows 
 
-## The board
+# Kubernetes architecture
+There are quite a few parts to this so here is a picture:
+![architecture_20230319](images/architecture_20230319.jpg)
+Apologies for the low-res miro export I'm not made of money!
+
+Currently, the app uses an internal user and group store (in it's own db) so the lack of a line between 
+`vets-app` and `ldap` is correct. 
+
+## The kanban board
 App feature ideas, infra ideas / issues all over [here](https://github.com/users/w3s7y/projects/2/views/1)
 
 ## Local minikube cluster links

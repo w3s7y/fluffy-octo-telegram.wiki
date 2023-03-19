@@ -8,7 +8,8 @@ beyond the simple `minikube start` and should provide a runbook to get this up a
 * [helm](https://helm.sh/docs/intro/install/)
 
 ## Optional 
-* [python3](https://www.python.org/downloads/) Technically you could use the `vets-app` image to run the project, but it is annoying after 5 mins to have to manage containers just for playing around.
+* [python3](https://www.python.org/downloads/) If you want to run the project outside of `minikube` on
+your machine this becomes a _requirement_.
 * [sqlite3](https://www.sqlite.org/download.html) For interacting with localdb
 
 # Minikube initial start

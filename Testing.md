@@ -25,6 +25,12 @@ If you go into [argo workflows](https://workflows.vets.internal/workflows) you s
 
 ![Workflow.png](https://i.ibb.co/p3HWrs5/argo-workflow.png)
 
+### Structure of the CI pipeline. 
+As you can probably see from the picture, there are a few steps which are defined:
+
+* Clone
+  * This uses a plain old git container and argo artifacts
+
 ## Branch environments
 This is a feature that is looking to get developed.  New branches are built and deployed into k8s as part
 of the CI pipeline.  
