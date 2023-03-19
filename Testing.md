@@ -13,11 +13,17 @@ In the current configuration, the `dev` environment uses the `develop` branch an
 `master` branch as its source for deployment charts.
 
 ## Deploying CI pipelines
+Here is the runbook for getting the CI pipeline into the cluster
+
 ```shell
-helm install vets-ci -n argo-workflows build-descriptors/vets/chart
+helm install vets-ci -n workflows build-descriptors/vets/chart
 ```
 
-# Local running and testing
+## Branch environments
+This is a feature that is looking to get developed.  New branches are built and deployed into k8s as part
+of the CI pipeline.  
+
+# Django tests (local)
 Pretty simplistic, there is a 
 [testing](https://github.com/w3s7y/fluffy-octo-telegram/tree/develop/application/vets/testing) 
 folder within the `vets` django application which houses the tests.
@@ -25,10 +31,11 @@ folder within the `vets` django application which houses the tests.
 I wrote `VetsTestRunner` which loads test data once at the start of the run from `VetsTestData`.  This gives a bit
 of data to get off the ground.  This is explicitly defined in `settings.py` as the test runner for this project.
 
-## Env vars for local testing
+## Env vars for testing
 ```shell
 export DJANGO_SECRET_KEY="<< some long string>>>"
 export DJANGO_DATABASE="local"
+export DJANGO_CACHE="local"
 export DJANGO_DEBUG="True" 
 ```
 
@@ -59,20 +66,11 @@ python application/manage.py runserver
 python application/manage.py dbshell
 ```
 
-# Deploying vets into k8s
-```shell
-# Apply the raw manifest which defines the argocd apps
-kubectl apply -n argocd -f deploy-descriptors/vets/argocd.yaml
-
-# Check it comes up (race cond on db, need to fix, delete pod if necessary)
-kubectl get pods -n dev-vets
-```
-This will create the deployment pipelines for two envs of vets app in the cluster which uses the helm chart from the
-same directory to deploy.
-
-In the current configuration, the `dev` environment uses the `develop` branch and the `production` environment uses
-`master` branch as its source for deployment charts.
-
-## Branch environments
-
 # Testing vets in the cluster
+```shell
+# Create superuser in dev environment
+kubectl exec -it -n dev-vets \
+  $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v "database" | head -1 | awk '{print $1') \
+  -- python3 manage.py createsuperuser --username admin --email admin@vets.internal
+```
+
