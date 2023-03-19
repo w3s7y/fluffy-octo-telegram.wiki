@@ -16,8 +16,14 @@ In the current configuration, the `dev` environment uses the `develop` branch an
 Here is the runbook for getting the CI pipeline into the cluster
 
 ```shell
-helm install vets-ci -n workflows build-descriptors/vets/chart
+kubectl apply -n argo-workflows -f build-descriptors/vets/workflow-templates.yaml
+kubectl apply -n argo-workflows -f build-descriptors/vets/workflows.yaml
+kubectl apply -n argo-workflows -f build-descriptors/vets/events.yaml
 ```
+
+If you go into [argo workflows](https://workflows.vets.internal/workflows) you should be able to see the pipeline running.
+
+![Workflow.png](https://i.ibb.co/p3HWrs5/argo-workflow.png)
 
 ## Branch environments
 This is a feature that is looking to get developed.  New branches are built and deployed into k8s as part
