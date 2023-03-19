@@ -56,7 +56,7 @@ kubectl create secret generic vets-app -n dev-vets \
 ```
 Repeat for namespace `production-vets` as well.
 
-Create a token in dockerhub and update below with your own creds for pushes to your own dockerhub.
+**Optional:** Create a token in dockerhub and update below with your own creds for pushes to your own dockerhub.
 ```shell
 export DOCKER_USERNAME=******
 export DOCKER_TOKEN=******
@@ -64,6 +64,8 @@ kubectl create secret generic docker-config \
   --from-literal="config.json={\"auths\": {\"https://index.docker.io/v1/\": {\"auth\": \" \
   $(echo -n $DOCKER_USERNAME:$DOCKER_TOKEN|base64)\"}}}"
 ```
+If you do not do this we can just set `push=false` on the buildkit step in the 
+[CI pipeline](Testing#deploying-ci-pipelines) later.  No worries. 
 
 ## tunnel and host file entries
 To use the Ingress rules we create, create some local hostfile entries.
