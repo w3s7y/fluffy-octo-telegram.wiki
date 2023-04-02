@@ -56,7 +56,8 @@ kubectl create secret generic vets-app -n dev-vets \
 ```
 Repeat for namespace `production-vets` as well.
 
-**Optional:** Create a token in dockerhub and update below with your own creds for pushes to your own dockerhub.
+### Optional secrets
+Create a token in dockerhub and update below with your own creds for pushes to your own dockerhub.
 ```shell
 export DOCKER_USERNAME=******
 export DOCKER_TOKEN=******
@@ -111,6 +112,16 @@ You can now hit [argocd](https://argocd.vets.internal) and monitor the rest of t
 Goto [Vault](https://vault.vets.internal) and follow its init steps to unseal it and save the creds somewhere safe. 
 
 After you do this its state in argo will go `Healthy`. 
+
+## Adding roles to argo-workflows default user
+In order for argo-workflows to be able to use output parameters it needs to be able to patch pods in the namespace. 
+This should really be a proper role assigned to 
+[only allow it what it needs to do](https://github.com/w3s7y/fluffy-octo-telegram/issues/68).
+
+```shell
+kubectl create rolebinding default-admin \
+  --clusterrole=admin --serviceaccount=argo-workflows:default -n argo-workflows
+```
 
 # Deploying the vets-app
 Now you can move over to the [Testing](Testing) page for how to deploy the ci pipelines and the vets apps to the

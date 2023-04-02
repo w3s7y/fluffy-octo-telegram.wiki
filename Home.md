@@ -1,25 +1,23 @@
 Welcome to the wiki site of `fluffy-octo-telegram`.  A play about with django on k8s and various other things. 
 
-This is currently the area my rough notes / dumps of commands used etc. which will document what needs automating
-as time goes on. 
+This is delivered primarily as runbooks as to-date the project has been mostly setup activities while we automate all
+the things _whithin reason_.  There is no need to automate tasks that sacrifice privacy for the sake of convenience.   
 
-There is a runbook for getting [Minikube](Minikube) up and running. 
-
-The app deployment / pipeline deployment / testing runbook is [Here](Testing).
-
-The [operations handbook](Ops) also has some info for those interested in the run aspects of the cluster:
-* Observability (including logging)
-* Alerting
-* Cluster flows 
-
-# Kubernetes architecture
+# Architecture diagram
 There are quite a few parts to this so here is a picture of what gets built today:
 ![Kubernetes cluster architecture miro export dated 20230319](images/architecture_20230319.jpg)
 Apologies for the low-res miro export! 
 
-As the projects goals change often depending on what I want to learn, there is no end game architecture diagram
-much like in the real world as client requirements or priorities shift over time. 
+This is also helping visualise what I want to look at next. 
+As the projects goals change often depending on what I want to learn, 
+there is no end game architecture diagram. 
+Just like in the real world as client requirements or priorities shift over time.
 
+# Diving into the project
+You can clone the project as usual and then take a run through the [Minikube](Minikube) page which will get
+you a cluster off the ground, then the [Testing](Testing) page which is the overall testing runbook for the project.
+
+Finally, hit up [Operations](Operations)  
 
 # The kanban board
 App feature ideas, infra ideas / issues all over [here](https://github.com/users/w3s7y/projects/2/views/1)
