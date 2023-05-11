@@ -21,5 +21,3 @@ kubectl create secret generic discord-webhook -n argo-workflows \
 ```
 
 That's it, now the `Notify` step in the build pipeline will now pass.
-
-## 

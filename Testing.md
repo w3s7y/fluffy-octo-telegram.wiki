@@ -89,3 +89,9 @@ kubectl exec -it -n dev-vets \
   $(kubectl get pods -n dev-vets | grep -v "NAME" | grep -v "database" | head -1 | awk '{print $1') \
   -- python3 manage.py createsuperuser --username admin --email admin@vets.internal
 ```
+
+# Fast redeploys of dev deployment descriptors 
+```shell
+cd deploy-descriptors/vets/chart
+helm upgrade -i -n dev-vets dev-vets . -f values-dev.yaml
+```
